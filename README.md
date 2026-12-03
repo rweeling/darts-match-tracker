@@ -302,4 +302,5 @@ MIT. See [LICENSE](LICENSE).
 
 - Ramon Weeling ([@rweeling](https://github.com/rweeling))
 - Vincent de Jong
+- Michael van der Kruk
 - Claude (Anthropic), AI pair-programming assistant
