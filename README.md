@@ -82,6 +82,12 @@ The big-screen display, cycling through standings and bracket slides on its own.
 
 The dartboard theme, on the same display.
 
+<p align="center">
+<a href="screenshots/display-glass.jpg"><img src="screenshots/display-glass.jpg" width="460"></a>
+</p>
+
+The glass theme, on the same display.
+
 ## Features
 
 - Round-robin pools (4-8 players, 1/2/4/6/8/10 pools) feeding a seeded knockout
