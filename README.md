@@ -102,9 +102,9 @@ The glass theme, on the same display.
 - An auto-rotating, read-only **big-screen display** for a TV or projector, with its
   own theme toggle and an on-screen confetti celebration whenever a 180, a high
   finish, or a tournament champion is recorded.
-- Dark, light, dartboard, and glass themes (the last two with warm black/board-red-and-green
-  and near-black/violet-glow looks respectively) on both the editor and the display,
-  remembered per browser.
+- Dark, light, dartboard, and glass themes (the last two with a warm board-red-and-green
+  look and a frosted, violet-glow-through-the-cards look respectively) on both the
+  editor and the display, remembered per browser.
 - A Dutch/English language toggle on both pages, remembered per browser.
 - One-file JSON backup/import, with password-gated editing (everyone can still view)
   required on every running container.
