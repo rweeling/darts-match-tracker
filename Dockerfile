@@ -84,9 +84,9 @@ def elim_round_names(n):
         while sz>=2:
             names.append(round_name_for_size(sz)); sz//=2
         return names
-    m=n//2
+    m=(n+1)//2
     p=prev_pow2(m)
-    names=[f'r{n}','prelim']
+    names=[f'r{n}'] if p==m else [f'r{n}','prelim']
     sz=p
     while sz>=2:
         names.append(round_name_for_size(sz)); sz//=2
@@ -101,12 +101,17 @@ def elim_result_keys_for(n):
             num_prev=n//2
             start=1
         else:
-            m=n//2
+            half=n//2
+            m=(n+1)//2
+            for i in range(half): keys.add(f'{non_final[0]}-{i}')
             p=prev_pow2(m)
-            for i in range(m): keys.add(f'{non_final[0]}-{i}')
-            for j in range(m-p): keys.add(f'{non_final[1]}-{j}')
-            num_prev=p
-            start=2
+            if p==m:
+                num_prev=m
+                start=1
+            else:
+                for j in range(m-p): keys.add(f'{non_final[1]}-{j}')
+                num_prev=p
+                start=2
         for r in range(start,len(non_final)):
             num_cur=num_prev//2
             for j in range(num_cur): keys.add(f'{non_final[r]}-{j}')
@@ -179,7 +184,7 @@ def migrate(data):
         if isinstance(elim,dict):
             elim.setdefault('drawn',True)
             size=data.get('elimSize',4)
-            if not isinstance(size,int) or size<2 or size>64 or size%2: size=4
+            if not isinstance(size,int) or size<2 or size>64: size=4
             results=elim.get('results')
             if isinstance(results,dict):
                 allowed=elim_result_keys_for(size)
@@ -273,7 +278,7 @@ def save(state):
         if not isinstance(h.get('champion',''),str) or len(h.get('champion',''))>36: raise ValueError('Invalid champion in history.')
         if not isinstance(h.get('runnerUp',''),str) or len(h.get('runnerUp',''))>36: raise ValueError('Invalid runner-up in history.')
         sz=h.get('size',4)
-        if isinstance(sz,bool) or not isinstance(sz,int) or not ((4<=sz<=8) or (2<=sz<=64 and sz%2==0)): raise ValueError('Invalid pool size in history.')
+        if isinstance(sz,bool) or not isinstance(sz,int) or not (2<=sz<=64): raise ValueError('Invalid pool size in history.')
     tally180=state.get('tally180',{})
     validate_tally180(tally180)
     finishes=state.get('finishes',[])
@@ -285,7 +290,7 @@ def save(state):
     fmt=state.get('format','pools')
     if fmt not in ('pools','elim'): raise ValueError('Invalid tournament format.')
     elim_size=int(state.get('elimSize',4))
-    if elim_size<2 or elim_size>64 or elim_size%2!=0: raise ValueError('Elimination player count must be an even number from 2 to 64.')
+    if elim_size<2 or elim_size>64: raise ValueError('Elimination player count must be from 2 to 64.')
     elim=state.get('elim',default_elim(elim_size))
     validate_elim(elim,elim_size)
     clean={'poolCount':pool_count,'pools':pools,'cross':cross,'date':date,'history':history,'tally180':tally180,'finishes':finishes,'tally180Baseline':tally180_baseline,'finishesBaseline':finishes_baseline,'format':fmt,'elimSize':elim_size,'elim':elim}
